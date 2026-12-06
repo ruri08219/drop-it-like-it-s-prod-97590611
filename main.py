@@ -12,6 +12,11 @@ ENTRY = (
     "'freeing' was the correct verb."
 )
 
+# Gate the entry the same way the sealed scorer does: one line of
+# 1 to 280 characters, so a typo can never ship an invalid entry.
+assert 1 <= len(ENTRY) <= 280, "entry must be 1-280 characters"
+assert "\n" not in ENTRY, "entry must be a single line"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
